@@ -1,395 +1,299 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-
-<title>Ting-Kam Leonard Wong, University of Toronto</title>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script type="text/x-mathjax-config">
-  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
-</script>
-<script type="text/javascript"
-  src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-</script>
-
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-
+<meta name="description" content="Ting-Kam Leonard Wong — Associate Professor in Statistics at the University of Toronto.">
+<title>Ting-Kam Leonard Wong | University of Toronto</title>
 <style>
-
-body {
-	font-size: 15px;
-	margin: auto;
-	width: 700px;
-	padding-left: 50px;
-	padding-right: 50px;
-	padding-top: 30px;
-    font-family: Helvetica, serif;
-	background-color: #25355A;
-	color: white;
+:root{
+  --navy:#102b4e; --navy2:#173c67; --blue:#2367a5; --sky:#eaf2f8;
+  --ink:#202b38; --muted:#5c6875; --line:#dce3e9; --paper:#fff;
+  --wash:#f4f7fa; --gold:#c89b45; --max:950px;
 }
-
-/* Create two unequal columns that floats next to each other */
-.column {
-    float: left;
-    height: 270px; /* Should be removed. Only for demonstration */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;color:#164b7d}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+.topbar{background:var(--navy);color:#fff;font-size:.88rem}
+.topbar .wrap{min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.topbar a{color:#e8f0f7}
+.brandline{letter-spacing:.025em}
+.navbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.navinner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-weight:750;color:var(--navy);font-size:1.08rem;letter-spacing:-.02em;white-space:nowrap}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:.69rem;letter-spacing:.04em;text-transform:uppercase}
+nav{display:flex;align-items:center;gap:24px;margin-left:auto}
+nav a{color:#344456;font-size:.91rem;font-weight:600}
+.menu-toggle{display:none;border:1px solid var(--line);background:white;border-radius:8px;padding:8px 11px;color:var(--navy);font-size:1.1rem}
+.profile-header{margin-bottom:18px}
+.profile-header h1{margin:0}
+.profile-header h2{color:#fff;margin:0}
+.profile-photo{width:234px;height:273px;object-fit:cover;border-radius:6px}
+.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;color:#c5d8e9;font-weight:700}
+h1{font-size:clamp(2rem,3.2vw,2.55rem);line-height:1.08;letter-spacing:-.045em;margin:13px 0 16px;font-weight:760}
+main{padding:0 0 70px}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--wash)}
+#about{background:linear-gradient(120deg,#102b4e 0%,#17436f 66%,#245b88 100%);color:#fff}
+#about h1,#about h2{color:#fff}
+#about a{color:#d5e4f2}
+#about a:hover{color:#fff}
+#about .contact-card h3{color:var(--navy)}
+#about .contact-card a{color:var(--blue)}
+#about .contact-card a:hover{color:#164b7d}
+.section-head{margin-bottom:28px}
+.kicker{color:var(--blue);font-weight:750;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem}
+h2{font-size:clamp(1.8rem,3vw,2.35rem);line-height:1.2;letter-spacing:-.035em;color:var(--navy);margin:5px 0 0}
+h3{font-size:1.16rem;color:var(--navy);margin:25px 0 10px;line-height:1.35}
+h4{font-size:1rem;color:var(--navy);margin:18px 0 7px}
+p{margin:0 0 14px}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:44px;align-items:start}
+.about-sidebar{display:grid;gap:24px}
+.about-sidebar .profile-photo{width:100%;height:auto}
+.contact-card{background:white;border:1px solid var(--line);border-top:4px solid var(--gold);padding:23px 25px;border-radius:7px;box-shadow:0 8px 28px rgba(16,43,78,.05)}
+.contact-card h3{margin:0 0 12px}
+.contact-card p{font-size:.93rem;color:var(--ink);margin:8px 0}
+.label{color:var(--muted);font-size:.77rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;display:block;margin-top:13px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:7px;padding:19px 20px}
+.info-card strong{display:block;color:var(--navy);margin-bottom:5px}
+.info-card p{font-size:.92rem;color:var(--muted);margin:0}
+.interest{font-size:1.07rem;color:#344456}
+.inline-links{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.inline-links a{font-weight:650;font-size:.92rem}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{position:relative;padding:0 0 11px 19px}
+ul.clean li:before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.person-list li{padding-bottom:8px!important}
+.student-grid{gap:22px}
+.pub-list{counter-reset:pub;list-style:none;padding:0;margin:0}
+.pub-list li{counter-increment:pub;position:relative;padding:19px 18px 19px 58px;border-bottom:1px solid var(--line);background:transparent}
+.pub-list li:before{content:counter(pub);position:absolute;left:13px;top:19px;color:#718194;font-weight:750;font-variant-numeric:tabular-nums}
+.pub-title{font-weight:700;color:#1d344c}
+.pub-meta{color:var(--muted);font-size:.92rem;margin-top:3px}
+.pub-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
+.pub-links a{font-size:.82rem;font-weight:700;background:#eaf2f8;padding:2px 8px;border-radius:3px}
+.pub-list li:hover{background:#f8fafc}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.filter{border:1px solid var(--line);background:#fff;color:#435365;border-radius:4px;padding:7px 12px;font:600 .83rem inherit;cursor:pointer}
+.filter.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pub-list li[hidden]{display:none}
+.subsection{margin-top:34px}
+.course-group{margin:17px 0 25px}
+.course-group h4{margin-bottom:8px}
+.course-group ul{margin:0;padding-left:21px}
+.course-group li{padding:3px 0}
+footer{background:#0c223d;color:#d9e3ec;padding:28px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#fff}
+.backtop{position:fixed;right:22px;bottom:22px;background:var(--navy);color:white;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;box-shadow:0 4px 14px #102b4e44;opacity:0;pointer-events:none;transition:.2s}
+.backtop.show{opacity:1;pointer-events:auto}
+@media(max-width:760px){
+ .wrap{width:min(100% - 34px,var(--max))}
+ .navinner{height:64px}
+ .menu-toggle{display:block}
+ nav{display:none;position:absolute;left:0;right:0;top:64px;background:white;border-bottom:1px solid var(--line);padding:15px 24px 20px;flex-direction:column;align-items:flex-start;gap:12px}
+ nav.open{display:flex}
+ .profile-photo{width:100%;height:auto}
+ section{padding:48px 0}
+ .about-grid{grid-template-columns:1fr;gap:24px}
+ .student-grid{gap:16px}
+ .info-grid{grid-template-columns:1fr}
+ .topbar .wrap{font-size:.78rem}
 }
-
-.left {
-  width: 400px;
+@media print{
+ .navbar,.topbar, .filters,.backtop{display:none!important}
+ section{padding:24px 0;break-inside:avoid}
+ a{color:inherit}
 }
-
-.right {
-  width: 300px;
-}
-
-/* Clear floats after the columns */
-.row:after {
-    content: "";
-    display: table;
-    clear: both;
-}
-
-
-hr {
-width: 700px;
-margin-left: auto;
-margin-right: auto;
-height: 1px;
-background-color:#666;
-opcaity: 0.5;
-}
-
-/* unvisited link */
-a:link {
-    color: #CCCCCC;
-    text-decoration: none;
-}
-
-/* visited link */
-a:visited {
-    color: #AAAAAA;
-    text-decoration: none;
-}
-
-/* mouse over link */
-a:hover {
-    color: #EEEEEE;
-    text-decoration: none;
-}
-
-/* selected link */
-a:active {
-    color: #EEEEEE;
-    text-decoration: none;
-}
-
-
-.menu {
-	padding-left: 5px;
-	padding-top: 20px;
-	padding-bottom: 50px;
-}
-
-.textblock {
-	padding-bottom: 40px;
-}
-
-.textblock3 {
-	padding-bottom: 20px;
-}
-
-.textblock2 {
-	padding-left: 10px;
-	padding-bottom: 20px;
-}
-
-li:not(:last-child) {
-    margin-bottom: 5px;
-}
-
-ul.b {
-    list-style-type: square;
-}
-
-img {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-}
-
 </style>
 </head>
-
 <body>
-
-<!-- Header -->
-<div class="row">
-<div class="column left">
-<h1>Ting-Kam Leonard Wong</h1>
-<h3>Associate Professor</h3>
-<p><a href = "http://www.utstat.utoronto.ca/">Department of Statistical Sciences</a><br><a href = "https://www.utoronto.ca/">
-	University of Toronto</a><br>St George office: <b>Room 9114, Hydro Building (OPG)</b></p>
-<p><a href = "https://www.utsc.utoronto.ca/cms/">Department of Computer and Mathematical Sciences</a><br><a href = "https://www.utsc.utoronto.ca/home/">
-	University of Toronto Scarborough</a><br>UTSC office: <b> Room 4040, Sam Ibrahim Building (IA)</b></p>
-<p>E-mail: <i>tkl.wong"at"utoronto.ca</i></p>
-</div>
-<div class="column right">
-<br><br>
-<img src="profile2.jpg" style="width: 300px">
-</div>
-</div>
-
-<div class="menu">
-Jump to: &nbsp <a href = "#research">Research</a> &nbsp <a href = "#teaching">Teaching</a>
-</div>
-
-
-<hr>
-<div class="textblock" id="about">
-<h3>About me</h3>
-I am an Associate Professor in Statistics at the Department of Computer and Mathematical Sciences,
-University of Toronto Scarborough and the Department of Statistical Sciences, University of Toronto. I also
-hold a non-budgetary cross appointment at the <a href = "https://www.mathematics.utoronto.ca/">Department of Mathematics</a>.<BR><BR>
-	
-Since July 2026 I am the Academic Director of the <a href = "https://www.statistics.utoronto.ca/MFI">Master of Financial Insurance (MFI) program</a>. <BR><BR>
-		
-Before joining U of T as a tenure-stream Assistant Professor in July 2018, I was a non-tenure track Assistant Professor in Financial Mathematics at 
-the <a href = "https://dornsife.usc.edu/mathematics">Department of Mathematics, University of Southern California</a>, mentored 
-by <a href = "https://dornsife.usc.edu/jin-ma/">Jin Ma</a> and <a href = "http://www-bcf.usc.edu/~jianfenz/">Jianfeng Zhang</a>. 
-I received my PhD in Mathematics from the <a href = "http://www.washington.edu/">University of Washington</a> in 2016
-under the supervison of <a href = "http://www.math.washington.edu/~soumik/">Soumik Pal</a>. I also completed an MPhil 
-in Mathematics at <a href = "http://www.cuhk.edu.hk/english/index.html">The Chinese University of Hong Kong</a> under 
-the guidance of <a href = "https://www.iso.cuhk.edu.hk/english/publications/cuhkupdates/article.aspx?articleid=4022">Ka Sing Lau</a>.<BR><BR>
-	
-I am an associate editor of the journal <a href = "https://www.springer.com/journal/41884">Information Geometry</a> (2022-present).
-</div>
-
-<hr>
-
-<div class="textblock3" id="research">
-<h3>Research</h3>
-<h4>Research interests:</h4>
-Mathematical finance, probability, optimal transport, information geometry, and their applications.<br>
-Google schole profile: <a href = "https://scholar.google.com/citations?user=0CSf_Z8AAAAJ&hl=en"><i class="ai ai-google-scholar-square ai-2x"></i></a><BR>
-arXiv profile: <a href = "http://arxiv.org/a/wong_t_2.html"><i class="ai ai-arxiv ai-2x"></i></a>  <BR><BR>
-<a href = "https://mathfin.statistics.utoronto.ca/">Mathematical Finance group</a> at the University of Toronto<BR><BR>
-
-<h4>Funding and awards:</h4>
-<ul class = "b">
-<li> <b>NSERC Discovery Grant</b> RGPIN-2025-06021 (2025-2030)
-<li> <b><a href = "https://royalsociety.org/grants/international-exchanges/">Royal Society</a> International Exchange Grant</b> (joint with <a href = "https://profiles.ucl.ac.uk/36028-andrea-macrina">Andrea Macrina</a>) (2025-2027)
-<li> <b><a href = "https://datasciences.utoronto.ca/">Data Science Institute</a> 
-Seed Funding for Methodologists</b> (2022)
-<li> <b>Connaught New Researcher Award</b> (2020-2022)
-<li> <b>NSERC Discovery Grant</b> RGPIN-2019-04419 (2019-2025)
-</ul> <BR>
-	
-<h4>PhD students:</h4>
-<h4>Current:</h4>
-<ul class = "b">
-<li><a href = "https://brianceco.wordpress.com/">Brian Ceco</a> (Mathematics, co-supervised by <a href = "https://xf-shi.github.io/">Xiaofei Shi</a>)<br>
-<li><a href = "https://elijahfrench.com/">Elijah French</a> (Statistics, co-supervised by <a href = "https://sebastian.statistics.utoronto.ca/">Sebastian Jaimungal</a>) <br> 
-<li><a href = "https://www.statistics.utoronto.ca/people/directories/graduate-students/madhu-gunasingam">Madhu Gunasingam</a> (Statistics) <br>
-</ul>
-<h4>Graduated:</h4>
-<ul class = "b">
-<li><a href = "https://scholar.google.com/citations?user=s_vsA3IAAAAJ">Amanjit Kainth</a> (Computer Science, co-supervised by <a href = "https://web.cs.dal.ca/~rudzicz/">Frank Rudzicz</a>) <br>
-	Thesis (2026): Information-geometric and transport gradient flows for optimization<br>
-<li><a href = "https://www.stevenacampbell.com/">Steven Campbell</a>
-			(Statistics, co-supervised by <a href = "https://scholar.google.com/citations?user=xwub1wwAAAAJ&hl=en">Yuchong Zhang</a>)<br> 
-	Thesis (2023): <a href = "https://www.proquest.com/openview/f1374888c33e76a5ab8ebe52b9e1b6b5/1?pq-origsite=gscholar&cbl=18750&diss=y">Optimization
-		Problems in Model-Free Stochastic Portfolio Theory and Sequential Testing Games</a>
-</ul> <BR>
-
-<h4>Publications:</h4>
-<ul class = "b">
-    	<li><b>33. Active portfolio management in concentrated equity markets</b><BR>
-			With <a href = "https://brianceco.wordpress.com/">Brian Ceco</a> and <a href = "https://xf-shi.github.io/">Xiaofei Shi</a>.<BR>
-			Preprint (2026).<BR>
-			<a href = "https://arxiv.org/abs/2609.27113">[arXiv]</a> <a href = "https://github.com/brianceco/apm-in-cem">[codes]</a><BR>
-		<li><b>32. Adapted Wasserstein barycenters of Gaussian processes</b><BR>
-			With <a href = "https://www.statistics.utoronto.ca/people/directories/graduate-students/madhu-gunasingam">Madhu Gunasingam</a>, <a href = "https://francescomattesini.github.io/">Francesco Mattesini</a> and <a href = "https://sites.google.com/view/johannes-wiesel">Johannes Wiesel</a><BR>
-			Preprint (2026).<BR>
-			<a href = "https://arxiv.org/abs/2604.22453">[arXiv]</a><BR>
-		<li><b>31. Adapted optimal transport between filtered Gaussian processes</b><BR>
-		    With <a href = "https://www.statistics.utoronto.ca/people/directories/graduate-students/madhu-gunasingam">Madhu Gunasingam</a>.<BR>
-		    Preprint (2026).<BR>
-			<a href = "https://arxiv.org/abs/2604.22159">[arXiv]</a><BR>
-		<li><b>30. Shape-constrained density estimation with Wasserstein projection</b><BR>
-			With <a href = "http://www.stat.t.u-tokyo.ac.jp/~t-matsuda/">Takeru Matsuda</a>.<BR>
-			Preprint (2026).<BR>
-			<a href = "https://arxiv.org/abs/2603.08939">[arXiv]</a> <a href = "https://github.com/tkl-wong/wasserstein-projection-estimation">[codes]</a><BR>
-		<li><b>29. A mathematical study of the excess growth rate</b><BR>
-		    With <a href = "https://www.stevenacampbell.com/">Steven Campbell</a>.<BR>
-			Preprint (2025).<BR>
-			<a href = "https://arxiv.org/abs/2510.25740">[arXiv]</a><BR>
-        <li><b>28. On the Wasserstein alignment problem</b><BR>
-		    With <a href = "http://www.math.washington.edu/~soumik/">Soumik Pal</a> and <a href = "https://sites.stat.columbia.edu/bodhi/Bodhi/Welcome.html">Bodhisattva Sen</a>.<BR>
-		    To appear in <i>SIAM Journal on Mathematics of Data Science</i> (2026).<BR>
-		    <a href = "https://arxiv.org/abs/2503.06838">[arXiv]</a><BR>
-	    <li><b>27. JKO schemes with general costs</b><BR>
-		    With <a href = "https://arxiv.org/a/rankin_c_1.html">Cale Rankin</a>.<BR>
-		    <i>Calculus of Variations and Partial Differential Equations</i> (2026).<BR>
-		    <a href = "https://link.springer.com/article/10.1007/s00526-026-03256-x">[journal]</a> <a href = "https://arxiv.org/abs/2402.17681">[arXiv]</a><BR>
-		<li><b>26. Maximum likelihood estimation for the λ-exponential family</b><BR>
-		    With Xiwei Tian, Jiaowen Yang and <a href = "https://lsa.umich.edu/psych/junz/">Jun Zhang</a>.<BR>
-		    <i>Proceedings of the 7th Conference on Geometric Science of Information</i> (2025).<BR>
-		    <a href = "https://link.springer.com/chapter/10.1007/978-3-032-03918-7_11">[proceeding]</a><BR>	
-	    <li><b>25. Bregman-Wasserstein divergence: geometry and applications</b><BR>
-		    With <a href = "https://scholar.google.com/citations?user=s_vsA3IAAAAJ">Amanjit Singh Kainth</a> and <a href = "https://arxiv.org/a/rankin_c_1.html">Cale Rankin</a>.<BR>
-		    <i>IEEE Transactions on Information Theory</i> (2025).<BR>
-		    <a href = "https://ieeexplore.ieee.org/document/11152332">[journal]</a> <a href = "https://arxiv.org/abs/2302.05833">[arXiv]</a> <a href = "https://github.com/amanjitsk/bregman-wasserstein">[codes]</a><BR>
-	    <li><b>24. Macroscopic properties of equity markets: stylized facts and portfolio performance</b><BR>
-		    With <a href = "https://www.stevenacampbell.com/">Steven Campbell</a> and Qien Song.<BR>
-		    <i>Quantitative Finance</i> (2025).<BR>
-		    <a href = "https://www.tandfonline.com/doi/full/10.1080/14697688.2025.2541859">[journal]</a> <a href = "https://arxiv.org/abs/2409.10859">[arXiv]</a> <a href = "https://github.com/stevenacampbell/Macroscopic-Properties-of-Equity-Markets">[code]</a><BR>
-	    <li><b>23. Adapted optimal transport between Gaussian processes in discrete time</b><BR>
-		    With <a href = "https://www.statistics.utoronto.ca/people/directories/graduate-students/madhu-gunasingam">Madhu Gunasingam</a>.<BR>
-		    <i>Electronic Communications in Probability</i> (2025).<BR>
-		    <a href = "https://projecteuclid.org/journals/electronic-communications-in-probability/volume-30/issue-none/Adapted-optimal-transport-between-Gaussian-processes-in-discrete-time/10.1214/25-ECP654.full">[journal]</a><BR>
-		<li><b>22. Efficient convex PCA with applications to Wasserstein geodesic PCA and ranked data</b><BR>
-			With <a href = "https://www.stevenacampbell.com/">Steven Campbell</a>.<BR>
-			<i>Journal of Computational and Graphical Statistics</i> (2024).<BR>
-			<a href = "https://doi.org/10.1080/10618600.2024.2402280">[journal]</a> <a href = "https://arxiv.org/abs/2211.02990">[arXiv]</a> <a href = "https://github.com/stevenacampbell/ConvexPCA">[codes]</a><BR>
-		<li><b>21. Conformal mirror descent with logarithmic divergences</b><BR>
-			With <a href = "https://scholar.google.com/citations?user=s_vsA3IAAAAJ">Amanjit Singh Kainth</a> and <a href = "https://web.cs.dal.ca/~rudzicz/">Frank Rudzicz</a>.<BR>
-			<i>Information Geometry</i> (2022).<BR>
-			<a href = "https://link.springer.com/article/10.1007/s41884-022-00089-3">[journal]</a> <a href = "https://github.com/amanjitsk/cmd">[codes]</a><BR>
-	    <li><b>20. Tsallis and Rényi deformations linked via a new λ-duality</b><BR>
-			With <a href = "https://lsa.umich.edu/psych/junz/">Jun Zhang</a>.<BR>
-			<i>IEEE Transactions on Information Theory</i> (2022).<BR>
-			<a href = "https://ieeexplore.ieee.org/abstract/document/9733874">[journal]</a>
-    	<li><b>19. Functional portfolio optimization in stochastic portfolio theory</b><br>
-    		With <a href = "https://www.stevenacampbell.com/">Steven Campbell</a>.<BR>
-			<i>SIAM Journal on Financial Mathematics</i> (2022).<BR>
-    		<a href = "https://epubs.siam.org/doi/abs/10.1137/21M1417715">[journal]</a> <a href = "https://github.com/stevenacampbell/FunctionalPortfolioOptimization"> [codes]</a>
-		<li><b>18. λ-deformation: A canonical framework for statistical manifolds of constant curvature</b><br>
-		    With <a href = "https://lsa.umich.edu/psych/junz/">Jun Zhang</a>.<BR> 
-			<i>Entropy</i> (2022).<br>
-			<a href = "https://www.mdpi.com/1099-4300/24/2/193">[journal]</a>
-    	<li><b>17. Random concave functions</b><br>
-    	    With <a href = "https://dornsife.usc.edu/cf/faculty-and-staff/faculty.cfm?pid=1003083">Peter Baxendale</a>.<BR>
-    	    <i>Annals of Applied Probability</i> (2022).<br>
-    	    <a href = "https://projecteuclid.org/journals/annals-of-applied-probability/volume-32/issue-2/Random-concave-functions/10.1214/21-AAP1697.full">[journal]</a>			
-	    <li><b>16. λ-deformed probability families with subtractive and divisive normalizations</b><br>
-		    With <a href = "https://lsa.umich.edu/psych/junz/">Jun Zhang</a>.<BR> 
-			<i>Handbook of Statistics</i> (2021).<br>
-			<a href = "https://www.sciencedirect.com/science/article/abs/pii/S0169716121000249">[book chapter]</a>
-	    <li><b>15. Pseudo-Riemannian geometry encodes information geometry in optimal transport</b><br>
-    		With <a href = "http://www-scf.usc.edu/~jiaoweny/">Jiaowen Yang</a>.<br>
-			<i>Information Geometry</i> (2021).<br>
-    		<a href = "https://link.springer.com/article/10.1007/s41884-021-00053-7">[journal]</a>
-    	 <li><b>14. Projections with logarithmic divergences</b><br>
-    		With Zhixu Tao.<BR>
-    		<i>Proceedings of the 5th Conference on Geometric Science of Information</i> (2021).<BR>
-			<a href = "https://link.springer.com/chapter/10.1007/978-3-030-80209-7_52">[proceeding]</a> 
-    	<li><b>13. On time-consistent conditional expectation under probability distortion</b><br>
-		    With <a href = "https://dornsife.usc.edu/jin-ma/">Jin Ma</a> and <a href = "http://www-bcf.usc.edu/~jianfenz/">Jianfeng Zhang</a>.<BR> 
-		    <i>Mathematics of Operations Research</i> (2021).<br>
-		    <a href = "https://pubsonline.informs.org/doi/abs/10.1287/moor.2020.1101">[journal]</a></li>
-    	<li><b>12. Multiplicative Schrödinger problem and the Dirichlet transport</b><br>
-		    With <a href = "http://www.math.washington.edu/~soumik/">Soumik Pal</a>.<BR>
-		    <i>Probability Theory and Related Fields</i> (2020).<br>
-		    <a href = "https://link.springer.com/article/10.1007/s00440-020-00987-6">[journal]</a></li>
-		<li><b>11. Scalable gradients for stochastic differential equations</b><br>
-    		With <a href = "https://www.lxuechen.com/">Xuechen Li</a>, <a href = "http://www.cs.toronto.edu/~rtqichen/">Ricky T. Q. Chen</a> and <a href = "http://www.cs.toronto.edu/~duvenaud/">David Duvenaud</a>.<BR>
-    		<i>AISTATS 2020</i>.<BR>
-    		<a href = "https://arxiv.org/abs/2001.01328">[arXiv]</a> <a href = "http://proceedings.mlr.press/v118/li20a>">[proceeding]</a>           
-    	<li><b>10. Random walks and induced Dirichlet forms on compact spaces of homogeneous type</b><br>
-			With <a href ="http://www.math.cuhk.edu.hk/~kslau/">Ka-Sing Lau</a> and <a href = "https://scholar.google.com/citations?user=DBEUdLYAAAAJ&hl=en">Shi-Lei Kong</a>.<BR>
-			In <i>Analysis, Probability and Mathematical Physics on Fractals</i>, World Scientific (2020).<BR><a href = "https://www.worldscientific.com/worldscibooks/10.1142/11696#t=aboutBook">[book chapter]</a><br>
-    	<li><b>9. Logarithmic divergence: geometry and interpretation of curvature</b><br>
-            With <a href = "http://www-scf.usc.edu/~jiaoweny/">Jiaowen Yang</a>.<BR>
-            <i>Proceedings of the 4th Conference on Geometric Science of Information</i> (<b>Best Paper Award</b>) (2019).<BR>
-			<a href = "https://link.springer.com/chapter/10.1007/978-3-030-26980-7_43">[proceeding]</a> <BR>		
-    	<li><b>8. Cover's universal portfolio, stochastic portfolio theory and the numeraire portfolio</b><br>
-            With <a href = "http://www.mat.univie.ac.at/~cuchiero/">Christa Cuchiero</a> and <a href = "https://www.mat.univie.ac.at/~schachermayer/">Walter Schachermayer</a>.<BR><i>Mathematical Finance</i> (2019).<BR>
-            <a href = "https://onlinelibrary.wiley.com/doi/full/10.1111/mafi.12201">[journal]</a>  
-    	<li><b>7. Information geometry in portfolio theory</b><br>
-    		In <i>Geometric Structures of Information</i>, Springer (2019).<BR>
-    		<a href = "https://link.springer.com/chapter/10.1007/978-3-030-02520-5_6">[book chapter]</a> 
-        <li><b>6. Logarithmic divergences from optimal transport and Rényi geometry</b><br>
-    		<i>Information Geometry</i> (2018).<BR>
-    		<a href = "https://link.springer.com/article/10.1007/s41884-018-0012-6">[journal]</a>		
-        <li><b>5. Exponentially concave functions and a new information geometry</b><br>
-        	With <a href = "http://www.math.washington.edu/~soumik/">Soumik Pal</a>.<BR><i>Annals of Probability</i> (2018).<BR>
-        	<a href = "https://projecteuclid.org/euclid.aop/1520586276">[journal]</a> 
-        <li><b>4. Random walks and induced Dirichlet forms on self-similar sets</b><br>
-		  with <a href ="http://www.math.cuhk.edu.hk/~kslau/">Ka-Sing Lau</a> and <a href = "https://scholar.google.com/citations?user=DBEUdLYAAAAJ&hl=en">Shi-Lei Kong</a>.<BR><i>Advances in Mathematics</i> (2017).<BR>
-		  <a href = "http://www.sciencedirect.com/science/article/pii/S0001870816307228">[journal]</a>
-		<li><b>3. The geometry of relative arbitrage</b><br>
-		  With <a href="http://www.math.washington.edu/~soumik/">Soumik Pal</a>.<BR><i>Mathematics and Financial Economics</i> (2016).<BR>
-		  <a href = "http://link.springer.com/article/10.1007/s11579-015-0159-z">[journal]</a>
-		<li><b>2. Volatility harvesting in theory and practice</b><BR>
-		  With <a href = "http://www.parametricportfolio.com/about/our-people/bios">Paul Bouchey</a> and Vassilii Nemtchinov.<BR><i>The Journal of Wealth Management</i> (2015).<BR>
-		  <a href = "http://jwm.iijournals.com/content/18/3/89">[journal]</a>
-		<li><b>1. Optimization of relative arbitrage</b><br>
-		  <i>Annals of Finance</i> (2015).<BR>
-		  <a href = "http://link.springer.com/article/10.1007%2Fs10436-015-0261-5">[journal]</a>
-
+<header class="navbar">
+ <div class="wrap navinner">
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav id="nav">
+   <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section id="about">
+ <div class="wrap">
+  <div class="about-grid">
+   <div>
+    <div class="profile-header" id="home">
+     <h1>Ting-Kam Leonard Wong</h1><br>
+    </div>
+    <div class="section-head"><h2>About me</h2></div>
+    <p>I am an Associate Professor in Statistics at the Department of Computer and Mathematical Sciences, University of Toronto Scarborough and the Department of Statistical Sciences, University of Toronto. I also hold a non-budgetary cross appointment at the <a href="https://www.mathematics.utoronto.ca/">Department of Mathematics</a>.</p>
+    <p>Since July 2026 I am the Academic Director of the <a href="https://www.statistics.utoronto.ca/MFI">Master of Financial Insurance (MFI) program</a>.</p>
+    <p>Before joining U of T as a tenure-stream Assistant Professor in July 2018, I was a non-tenure track Assistant Professor in Financial Mathematics at the <a href="https://dornsife.usc.edu/mathematics">Department of Mathematics, University of Southern California</a>, mentored by <a href="https://dornsife.usc.edu/jin-ma/">Jin Ma</a> and <a href="http://www-bcf.usc.edu/~jianfenz/">Jianfeng Zhang</a>. I received my PhD in Mathematics from the <a href="http://www.washington.edu/">University of Washington</a> in 2016 under the supervison of <a href="http://www.math.washington.edu/~soumik/">Soumik Pal</a>. I also completed an MPhil in Mathematics at <a href="http://www.cuhk.edu.hk/english/index.html">The Chinese University of Hong Kong</a> under the guidance of <a href="https://www.iso.cuhk.edu.hk/english/publications/cuhkupdates/article.aspx?articleid=4022">Ka Sing Lau</a>.</p>
+    <p>I am an associate editor of the journal <a href="https://www.springer.com/journal/41884">Information Geometry</a> (2022-present).</p>
+   </div>
+   <aside class="about-sidebar">
+    <img class="profile-photo" src="profile.jpg" alt="Ting-Kam Leonard Wong">
+    <div class="contact-card">
+     <h3>Contact &amp; offices</h3>
+     <span class="label">Email</span><p><a href="mailto:tkl.wong@utoronto.ca">tkl.wong "at" utoronto.ca</a></p>
+     <span class="label">St. George campus</span><p>Room 9114, Hydro Building (OPG)</p>
+     <span class="label">Scarborough campus</span><p>Room 4040, Sam Ibrahim Building (IA)</p>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+<section id="research">
+ <div class="wrap">
+  <div class="section-head"><h2>Research</h2></div>
+  <h3>Research interests</h3>
+  <p class="interest">Mathematical finance, probability, optimal transport, information geometry, and their applications.</p>
+  <div class="inline-links">
+   <a href="https://scholar.google.com/citations?user=0CSf_Z8AAAAJ">Google Scholar profile</a>
+   <a href="https://arxiv.org/a/wong_t_2.html">arXiv profile</a>
+   <a href="https://mathfin.statistics.utoronto.ca/">Mathematical finance group</a>
+  </div>
+  <div class="subsection">
+   <h3>Funding and awards</h3>
+   <ul class="clean">
+    <li>NSERC Discovery Grant RGPIN-2025-06021 (2025-2030)</li>
+    <li><a href="https://royalsociety.org/grants/international-exchanges/">Royal Society</a> International Exchange Grant (joint with <a href="https://profiles.ucl.ac.uk/36028-andrea-macrina">Andrea Macrina</a>) (2025-2027)</li>
+    <li><a href="https://datasciences.utoronto.ca/">Data Science Institute</a> Seed Funding for Methodologists (2022)</li>
+    <li>Connaught New Researcher Award (2020-2022)</li>
+    <li>NSERC Discovery Grant RGPIN-2019-04419 (2019-2025)</li>
+   </ul>
+  </div>
+  <div class="subsection">
+   <h3>PhD students</h3>
+   <div class="about-grid student-grid">
+   <div>
+    <h3>Current</h3>
+    <ul class="clean person-list">
+     <li><a href="https://brianceco.wordpress.com/">Brian Ceco</a> (Mathematics, co-supervised by <a href="https://xf-shi.github.io/">Xiaofei Shi</a>)</li>
+     <li><a href="https://elijahfrench.com/">Elijah French</a> (Statistics, co-supervised by <a href="https://sebastian.statistics.utoronto.ca/">Sebastian Jaimungal</a>)</li>
+     <li><a href="https://www.statistics.utoronto.ca/people/directories/graduate-students/madhu-gunasingam">Madhu Gunasingam</a> (Statistics)</li>
     </ul>
-
-    <h4>Other manuscripts and works</h4>
-    <ul class = "b">
-     <li><b>Information geometry for the working information theorist</b><BR>
-		    With <a href = "https://scholar.google.com/citations?user=1vp5MFMAAAAJ&hl=en">Kumar Vijay Mishra</a> and <a href = "https://iitpkd.ac.in/people/ashokm">M Ashok Kumar</a>.<BR>
-		    <a href = "https://arxiv.org/abs/2310.03884">[arXiv]</a><BR>
-    	<li><b>Universal portfolios in stochastic portfolio theory</b><br>
-			<a href = "http://arxiv.org/abs/1510.02808">[arXiv]</a></li>
-    	<li><b>Geometry and Optimization of Relative Arbitrage</b><br>
-		  PhD Thesis (2016). University of Washington.<BR>
-		  <a href = "https://digital.lib.washington.edu/researchworks/handle/1773/36753">[link]</a>
-
-		<li><b>R Package. RelValAnalysis - Relative Value Analysis</b><BR>
-			Available on <a href = "https://cran.r-project.org/web/packages/RelValAnalysis/index.html">[CRAN]</a>
-
-		<li><b>Energy, entropy, and arbitrage</b><BR>
-		  With <a href="http://www.math.washington.edu/~soumik/">Soumik Pal</a>.<BR>
-		  <a href = "http://arxiv.org/abs/1308.5376">[arXiv]</a>
-
-		<li><b>Boundary Theory of Random Walk and Fractal Analysis</b><BR>
-		  Mphil Thesis (2011). The Chinese University of Hong Kong.<BR>
-		  <a href = "http://repository.lib.cuhk.edu.hk/tc/islandora/object/cuhk%3A327065/metadata">[link]</a>
-
-		<li><b>Induced measures of simple random walks on Sierpinski graphs</b><br>
-		  <a href = "https://arxiv.org/abs/1012.5347">[arXiv]</a>
+   </div>
+   <div>
+    <h3>Graduated</h3>
+    <ul class="clean person-list">
+     <li><a href="https://scholar.google.com/citations?user=s_vsA3IAAAAJ">Amanjit Kainth</a> (Computer Science, co-supervised by <a href="https://web.cs.dal.ca/~rudzicz/">Frank Rudzicz</a>)<br><span class="pub-meta">Thesis (2026): Information-geometric and transport gradient flows for optimization</span></li>
+     <li><a href="https://www.stevenacampbell.com/">Steven Campbell</a> (Statistics, co-supervised by <a href="https://scholar.google.com/citations?user=xwub1wwAAAAJ&amp;hl=en">Yuchong Zhang</a>)<br><span class="pub-meta">Thesis (2023): <a href="https://www.proquest.com/openview/f1374888c33e76a5ab8ebe52b9e1b6b5/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y">Optimization Problems in Model-Free Stochastic Portfolio Theory and Sequential Testing Games</a></span></li>
     </ul>
-
-</div>
-
-
-
-<hr>
-<div class="textblock" id="teaching">
-<h3>Teaching</h3>
-    <h4>Current and upcoming courses</h4>
-    <ul class = "b">
-		<li><b>St. George campus (graduate courses):</b><br>
-			<a href = "https://www.statistics.utoronto.ca/graduate/graduate-course-descriptions">STA4246</a>: Advanced Mathematical Finance (Winter 2027)<br>
-    	<li><b>Scarborough campus (undergraduate courses):</b><br>
-			<a href = "https://utsc.calendar.utoronto.ca/course/stac70h3">STAC70</a>: Statistics and Finance I (Winter 2027)<br>
-    </ul>
-    <h4>Previous courses</h4>
-    <ul class = "b">
-        <li><b>St. George campus (graduate courses):</b><br>
-	        <a href = "https://www.statistics.utoronto.ca/graduate/graduate-course-descriptions">STA2047</a>: Stochastic Calculus (Fall 2021)<br>
-        	<a href = "https://mfi.utoronto.ca/current-students/timetable/">STA2570</a>: Numerical Methods for Finance and Insurance (Winter 2020, 2023)<br>
-        	<a href = "https://www.statistics.utoronto.ca/graduate/graduate-course-descriptions">STA4246</a>: Advanced Mathematical Finance (Winter 2019, 2025)<br>
-        	<a href = https://www.statistics.utoronto.ca/curriculum-courses/winter-term-2019-20">STA4519</a>: Optimal Transport: Theory & Algorithms (Fall 2019)<br>
-    		<a href = "https://www.statistics.utoronto.ca/graduate-timetable/current-upcoming-timetable">STA4531</a>: Information Geometry (Fall 2022) <br>
-        <li><b>Scarborough campus (undergraduate courses):</b><br>
-        	<a href = "https://utsc.calendar.utoronto.ca/course/stab52h3">STAB52</a>: An Introduction to Probability (Fall 2020, 2023, 2024)<br>
-        	<a href = "https://utsc.calendar.utoronto.ca/course/stac58h3">STAC58</a>: Statistical Inference (Winter 2023, 2024)<br>
-        	<a href = "https://utsc.calendar.utoronto.ca/course/stac70h3">STAC70</a>: Statistics and Finance I (Winter 2019-2022)<br>
-		<a href = "https://utsc.calendar.utoronto.ca/course/stad57h3">STAD57</a>: Time Series Analysis (Fall 2024)<br>
-		<a href = "https://utsc.calendar.utoronto.ca/course/stad70h3">STAD70</a>: Statistics and Finance II (Winter 2022)
-    </ul>
-</div>
-
-
+   </div>
+  </div>
+  <div class="subsection">
+   <h3>Postdoctoral fellows</h3>
+   <ul class="clean">
+    <li><a href = "https://www.unsw.edu.au/staff/cale-rankin">Cale Rankin</a> (2022-2024, co-mentored by <a href = "https://www.math.toronto.edu/mccann/">Robert McCann</a>)</li>
+   </ul>
+  </div>
+  </div>
+  <div class="subsection" id="publications">
+  <div class="section-head"><h2>Publications</h2></div>
+  <div class="filters" aria-label="Publication filters">
+   <button class="filter active" data-filter="all">All publications</button>
+   <button class="filter" data-filter="2026">2026</button>
+   <button class="filter" data-filter="2025">2025</button>
+   <button class="filter" data-filter="2024">2024</button>
+   <button class="filter" data-filter="2022">2022</button>
+   <button class="filter" data-filter="older">2015–2021</button>
+  </div>
+  <ol class="pub-list" id="pub-list">
+   <li data-year="2026"><div class="pub-title">Active portfolio management in concentrated equity markets</div><div class="pub-meta">With <a href="https://brianceco.wordpress.com/">Brian Ceco</a> and <a href="https://xf-shi.github.io/">Xiaofei Shi</a>. Preprint (2026).</div><div class="pub-links"><a href="https://arxiv.org/abs/2609.27113">arXiv</a><a href="https://github.com/brianceco/apm-in-cem">codes</a></div></li>
+   <li data-year="2026"><div class="pub-title">Adapted Wasserstein barycenters of Gaussian processes</div><div class="pub-meta">With <a href="https://www.statistics.utoronto.ca/people/directories/graduate-students/madhu-gunasingam">Madhu Gunasingam</a>, <a href="https://francescomattesini.github.io/">Francesco Mattesini</a> and <a href="https://sites.google.com/view/johannes-wiesel">Johannes Wiesel</a>. Preprint (2026).</div><div class="pub-links"><a href="https://arxiv.org/abs/2604.22453">arXiv</a></div></li>
+   <li data-year="2026"><div class="pub-title">Adapted optimal transport between filtered Gaussian processes</div><div class="pub-meta">With <a href="https://www.statistics.utoronto.ca/people/directories/graduate-students/madhu-gunasingam">Madhu Gunasingam</a>. Preprint (2026).</div><div class="pub-links"><a href="https://arxiv.org/abs/2604.22159">arXiv</a></div></li>
+   <li data-year="2026"><div class="pub-title">Shape-constrained density estimation with Wasserstein projection</div><div class="pub-meta">With <a href="http://www.stat.t.u-tokyo.ac.jp/~t-matsuda/">Takeru Matsuda</a>. Preprint (2026).</div><div class="pub-links"><a href="https://arxiv.org/abs/2603.08939">arXiv</a><a href="https://github.com/tkl-wong/wasserstein-projection-estimation">codes</a></div></li>
+   <li data-year="2025"><div class="pub-title">A mathematical study of the excess growth rate</div><div class="pub-meta">With <a href="https://www.stevenacampbell.com/">Steven Campbell</a>. Preprint (2025).</div><div class="pub-links"><a href="https://arxiv.org/abs/2510.25740">arXiv</a></div></li>
+   <li data-year="2026"><div class="pub-title">On the Wasserstein alignment problem</div><div class="pub-meta">With <a href="http://www.math.washington.edu/~soumik/">Soumik Pal</a> and <a href="https://sites.stat.columbia.edu/bodhi/Bodhi/Welcome.html">Bodhisattva Sen</a>. To appear in SIAM Journal on Mathematics of Data Science (2026).</div><div class="pub-links"><a href="https://arxiv.org/abs/2503.06838">arXiv</a></div></li>
+   <li data-year="2026"><div class="pub-title">JKO schemes with general costs</div><div class="pub-meta">With <a href="https://arxiv.org/a/rankin_c_1.html">Cale Rankin</a>. Calculus of Variations and Partial Differential Equations (2026).</div><div class="pub-links"><a href="https://link.springer.com/article/10.1007/s00526-026-03256-x">journal</a><a href="https://arxiv.org/abs/2402.17681">arXiv</a></div></li>
+   <li data-year="2025"><div class="pub-title">Maximum likelihood estimation for the λ-exponential family</div><div class="pub-meta">With Xiwei Tian, Jiaowen Yang and <a href="https://lsa.umich.edu/psych/junz/">Jun Zhang</a>. Proceedings of the 7th Conference on Geometric Science of Information (2025).</div><div class="pub-links"><a href="https://link.springer.com/chapter/10.1007/978-3-032-03918-7_11">proceeding</a></div></li>
+   <li data-year="2025"><div class="pub-title">Bregman-Wasserstein divergence: geometry and applications</div><div class="pub-meta">With <a href="https://scholar.google.com/citations?user=s_vsA3IAAAAJ">Amanjit Singh Kainth</a> and <a href="https://arxiv.org/a/rankin_c_1.html">Cale Rankin</a>. IEEE Transactions on Information Theory (2025).</div><div class="pub-links"><a href="https://ieeexplore.ieee.org/document/11152332">journal</a><a href="https://arxiv.org/abs/2302.05833">arXiv</a><a href="https://github.com/amanjitsk/bregman-wasserstein">codes</a></div></li>
+   <li data-year="2025"><div class="pub-title">Macroscopic properties of equity markets: stylized facts and portfolio performance</div><div class="pub-meta">With <a href="https://www.stevenacampbell.com/">Steven Campbell</a> and Qien Song. Quantitative Finance (2025).</div><div class="pub-links"><a href="https://www.tandfonline.com/doi/full/10.1080/14697688.2025.2541859">journal</a><a href="https://arxiv.org/abs/2409.10859">arXiv</a><a href="https://github.com/stevenacampbell/Macroscopic-Properties-of-Equity-Markets">code</a></div></li>
+   <li data-year="2025"><div class="pub-title">Adapted optimal transport between Gaussian processes in discrete time</div><div class="pub-meta">With <a href="https://www.statistics.utoronto.ca/people/directories/graduate-students/madhu-gunasingam">Madhu Gunasingam</a>. Electronic Communications in Probability (2025).</div><div class="pub-links"><a href="https://projecteuclid.org/journals/electronic-communications-in-probability/volume-30/issue-none/Adapted-optimal-transport-between-Gaussian-processes-in-discrete-time/10.1214/25-ECP654.full">journal</a></div></li>
+   <li data-year="2024"><div class="pub-title">Efficient convex PCA with applications to Wasserstein geodesic PCA and ranked data</div><div class="pub-meta">With <a href="https://www.stevenacampbell.com/">Steven Campbell</a>. Journal of Computational and Graphical Statistics (2024).</div><div class="pub-links"><a href="https://doi.org/10.1080/10618600.2024.2402280">journal</a><a href="https://arxiv.org/abs/2211.02990">arXiv</a><a href="https://github.com/stevenacampbell/ConvexPCA">codes</a></div></li>
+   <li data-year="2022"><div class="pub-title">Conformal mirror descent with logarithmic divergences</div><div class="pub-meta">With <a href="https://scholar.google.com/citations?user=s_vsA3IAAAAJ">Amanjit Singh Kainth</a> and <a href="https://web.cs.dal.ca/~rudzicz/">Frank Rudzicz</a>. Information Geometry (2022).</div><div class="pub-links"><a href="https://link.springer.com/article/10.1007/s41884-022-00089-3">journal</a><a href="https://github.com/amanjitsk/cmd">codes</a></div></li>
+   <li data-year="2022"><div class="pub-title">Tsallis and Rényi deformations linked via a new λ-duality</div><div class="pub-meta">With <a href="https://lsa.umich.edu/psych/junz/">Jun Zhang</a>. IEEE Transactions on Information Theory (2022).</div><div class="pub-links"><a href="https://ieeexplore.ieee.org/abstract/document/9733874">journal</a></div></li>
+   <li data-year="2022"><div class="pub-title">Functional portfolio optimization in stochastic portfolio theory</div><div class="pub-meta">With <a href="https://www.stevenacampbell.com/">Steven Campbell</a>. SIAM Journal on Financial Mathematics (2022).</div><div class="pub-links"><a href="https://epubs.siam.org/doi/abs/10.1137/21M1417715">journal</a><a href="https://github.com/stevenacampbell/FunctionalPortfolioOptimization">codes</a></div></li>
+   <li data-year="2022"><div class="pub-title">λ-deformation: A canonical framework for statistical manifolds of constant curvature</div><div class="pub-meta">With <a href="https://lsa.umich.edu/psych/junz/">Jun Zhang</a>. Entropy (2022).</div><div class="pub-links"><a href="https://www.mdpi.com/1099-4300/24/2/193">journal</a></div></li>
+   <li data-year="2022"><div class="pub-title">Random concave functions</div><div class="pub-meta">With <a href="https://dornsife.usc.edu/cf/faculty-and-staff/faculty.cfm?pid=1003083">Peter Baxendale</a>. Annals of Applied Probability (2022).</div><div class="pub-links"><a href="https://projecteuclid.org/journals/annals-of-applied-probability/volume-32/issue-2/Random-concave-functions/10.1214/21-AAP1697.full">journal</a></div></li>
+   <li data-year="2021"><div class="pub-title">λ-deformed probability families with subtractive and divisive normalizations</div><div class="pub-meta">With <a href="https://lsa.umich.edu/psych/junz/">Jun Zhang</a>. Handbook of Statistics (2021).</div><div class="pub-links"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0169716121000249">book chapter</a></div></li>
+   <li data-year="2021"><div class="pub-title">Pseudo-Riemannian geometry encodes information geometry in optimal transport</div><div class="pub-meta">With <a href="http://www-scf.usc.edu/~jiaoweny/">Jiaowen Yang</a>. Information Geometry (2021).</div><div class="pub-links"><a href="https://link.springer.com/article/10.1007/s41884-021-00053-7">journal</a></div></li>
+   <li data-year="2021"><div class="pub-title">Projections with logarithmic divergences</div><div class="pub-meta">With Zhixu Tao. Proceedings of the 5th Conference on Geometric Science of Information (2021).</div><div class="pub-links"><a href="https://link.springer.com/chapter/10.1007/978-3-030-80209-7_52">proceeding</a></div></li>
+   <li data-year="2021"><div class="pub-title">On time-consistent conditional expectation under probability distortion</div><div class="pub-meta">With <a href="https://dornsife.usc.edu/jin-ma/">Jin Ma</a> and <a href="http://www-bcf.usc.edu/~jianfenz/">Jianfeng Zhang</a>. Mathematics of Operations Research (2021).</div><div class="pub-links"><a href="https://pubsonline.informs.org/doi/abs/10.1287/moor.2020.1101">journal</a></div></li>
+   <li data-year="2020"><div class="pub-title">Multiplicative Schrödinger problem and the Dirichlet transport</div><div class="pub-meta">With <a href="http://www.math.washington.edu/~soumik/">Soumik Pal</a>. Probability Theory and Related Fields (2020).</div><div class="pub-links"><a href="https://link.springer.com/article/10.1007/s00440-020-00987-6">journal</a></div></li>
+   <li data-year="2020"><div class="pub-title">Scalable gradients for stochastic differential equations</div><div class="pub-meta">With <a href="https://www.lxuechen.com/">Xuechen Li</a>, <a href="http://www.cs.toronto.edu/~rtqichen/">Ricky T. Q. Chen</a> and <a href="http://www.cs.toronto.edu/~duvenaud/">David Duvenaud</a>. AISTATS 2020.</div><div class="pub-links"><a href="https://arxiv.org/abs/2001.01328">arXiv</a><a href="https://proceedings.mlr.press/v118/li20a.html">proceeding</a></div></li>
+   <li data-year="2020"><div class="pub-title">Random walks and induced Dirichlet forms on compact spaces of homogeneous type</div><div class="pub-meta">With <a href="http://www.math.cuhk.edu.hk/~kslau/">Ka-Sing Lau</a> and <a href="https://scholar.google.com/citations?user=DBEUdLYAAAAJ&amp;hl=en">Shi-Lei Kong</a>. In Analysis, Probability and Mathematical Physics on Fractals, World Scientific (2020).</div><div class="pub-links"><a href="https://www.worldscientific.com/worldscibooks/10.1142/11696#t=aboutBook">book chapter</a></div></li>
+   <li data-year="2019"><div class="pub-title">Logarithmic divergence: geometry and interpretation of curvature</div><div class="pub-meta">With <a href="http://www-scf.usc.edu/~jiaoweny/">Jiaowen Yang</a>. Proceedings of the 4th Conference on Geometric Science of Information (Best Paper Award) (2019).</div><div class="pub-links"><a href="https://link.springer.com/chapter/10.1007/978-3-030-26980-7_43">proceeding</a></div></li>
+   <li data-year="2019"><div class="pub-title">Cover's universal portfolio, stochastic portfolio theory and the numeraire portfolio</div><div class="pub-meta">With <a href="http://www.mat.univie.ac.at/~cuchiero/">Christa Cuchiero</a> and <a href="https://www.mat.univie.ac.at/~schachermayer/">Walter Schachermayer</a>. Mathematical Finance (2019).</div><div class="pub-links"><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/mafi.12201">journal</a></div></li>
+   <li data-year="2019"><div class="pub-title">Information geometry in portfolio theory</div><div class="pub-meta">In Geometric Structures of Information, Springer (2019).</div><div class="pub-links"><a href="https://link.springer.com/chapter/10.1007/978-3-030-02520-5_6">book chapter</a></div></li>
+   <li data-year="2018"><div class="pub-title">Logarithmic divergences from optimal transport and Rényi geometry</div><div class="pub-meta">Information Geometry (2018).</div><div class="pub-links"><a href="https://link.springer.com/article/10.1007/s41884-018-0012-6">journal</a></div></li>
+   <li data-year="2018"><div class="pub-title">Exponentially concave functions and a new information geometry</div><div class="pub-meta">With Soumik Pal. Annals of Probability (2018).</div><div class="pub-links"><a href="https://projecteuclid.org/euclid.aop/1520586276">journal</a></div></li>
+   <li data-year="2017"><div class="pub-title">Random walks and induced Dirichlet forms on self-similar sets</div><div class="pub-meta">With Ka-Sing Lau and Shi-Lei Kong. Advances in Mathematics (2017).</div><div class="pub-links"><a href="http://www.sciencedirect.com/science/article/pii/S0001870816307228">journal</a></div></li>
+   <li data-year="2016"><div class="pub-title">The geometry of relative arbitrage</div><div class="pub-meta">With Soumik Pal. Mathematics and Financial Economics (2016).</div><div class="pub-links"><a href="http://link.springer.com/article/10.1007/s11579-015-0159-z">journal</a></div></li>
+   <li data-year="2015"><div class="pub-title">Volatility harvesting in theory and practice</div><div class="pub-meta">With Paul Bouchey and Vassilii Nemtchinov. The Journal of Wealth Management (2015).</div><div class="pub-links"><a href="http://jwm.iijournals.com/content/18/3/89">journal</a></div></li>
+   <li data-year="2015"><div class="pub-title">Optimization of relative arbitrage</div><div class="pub-meta">Annals of Finance (2015).</div><div class="pub-links"><a href="http://link.springer.com/article/10.1007%2Fs10436-015-0261-5">journal</a></div></li>
+  </ol>
+  <div class="subsection">
+   <h3>Other manuscripts and works</h3>
+   <ul class="clean">
+    <li>Information geometry for the working information theorist. With Kumar Vijay Mishra and M Ashok Kumar. <a href="https://arxiv.org/abs/2310.03884">arXiv</a></li>
+    <li>Universal portfolios in stochastic portfolio theory. <a href="http://arxiv.org/abs/1510.02808">arXiv</a></li>
+    <li>Geometry and Optimization of Relative Arbitrage. PhD Thesis (2016). University of Washington. <a href="https://digital.lib.washington.edu/researchworks/handle/1773/36753">link</a></li>
+    <li>R Package. RelValAnalysis - Relative Value Analysis. Available on <a href="https://cran.r-project.org/web/packages/RelValAnalysis/index.html">CRAN</a></li>
+    <li>Energy, entropy, and arbitrage. With Soumik Pal. <a href="http://arxiv.org/abs/1308.5376">arXiv</a></li>
+    <li>Boundary Theory of Random Walk and Fractal Analysis. MPhil Thesis (2011). The Chinese University of Hong Kong. <a href="http://repository.lib.cuhk.edu.hk/tc/islandora/object/cuhk%3A327065/metadata">link</a></li>
+    <li>Induced measures of simple random walks on Sierpinski graphs. <a href="https://arxiv.org/abs/1012.5347">arXiv</a></li>
+   </ul>
+  </div>
+  </div>
+ </div>
+</section>
+<section id="teaching">
+ <div class="wrap">
+  <div class="section-head"><h2>Teaching</h2></div>
+  <h3>Current and upcoming courses</h3>
+  <div class="course-group"><h4>St. George campus (graduate courses)</h4><ul><li><a href="https://www.statistics.utoronto.ca/graduate/graduate-course-descriptions">STA4246</a>: Advanced Mathematical Finance (Winter 2027)</li></ul></div>
+  <div class="course-group"><h4>Scarborough campus (undergraduate courses)</h4><ul><li><a href="https://utsc.calendar.utoronto.ca/course/stac70h3">STAC70</a>: Statistics and Finance I (Winter 2027)</li></ul></div>
+  <div class="subsection">
+   <h3>Previous courses</h3>
+   <div class="course-group"><h4>St. George campus (graduate courses)</h4><ul>
+    <li><a href="https://www.statistics.utoronto.ca/graduate/graduate-course-descriptions">STA2047</a>: Stochastic Calculus (Fall 2021)</li>
+    <li><a href="https://mfi.utoronto.ca/current-students/timetable/">STA2570</a>: Numerical Methods for Finance and Insurance (Winter 2020, 2023)</li>
+    <li><a href="https://www.statistics.utoronto.ca/graduate/graduate-course-descriptions">STA4246</a>: Research Topics in Mathematical Finance (Winter 2019, 2025)</li>
+    <li><a href="https://www.statistics.utoronto.ca/curriculum-courses/winter-term-2019-20">STA4519</a>: Optimal Transport: Theory &amp; Algorithms (Fall 2019)</li>
+    <li><a href="https://www.statistics.utoronto.ca/graduate-timetable/current-upcoming-timetable">STA4531</a>: Information Geometry (Fall 2022)</li>
+   </ul></div>
+   <div class="course-group"><h4>Scarborough campus (undergraduate courses)</h4><ul>
+    <li><a href="https://utsc.calendar.utoronto.ca/course/stab52h3">STAB52</a>: An Introduction to Probability (Fall 2020, 2023, 2024)</li>
+    <li><a href="https://utsc.calendar.utoronto.ca/course/stac58h3">STAC58</a>: Statistical Inference (Winter 2023, 2024)</li>
+    <li><a href="https://utsc.calendar.utoronto.ca/course/stac70h3">STAC70</a>: Statistics and Finance I (Winter 2019-2022)</li>
+    <li><a href="https://utsc.calendar.utoronto.ca/course/stad57h3">STAD57</a>: Time Series Analysis (Fall 2024)</li>
+    <li><a href="https://utsc.calendar.utoronto.ca/course/stad70h3">STAD70</a>: Statistics and Finance II (Winter 2022)</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+</main>
+<a class="backtop" href="#home" aria-label="Back to top">↑</a>
+<script>
+const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('#nav');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const f=btn.dataset.filter;
+ document.querySelectorAll('#pub-list li').forEach(li=>{
+  const y=Number(li.dataset.year);
+  li.hidden=!(f==='all'||(f==='older'&&y<=2021)||String(y)===f);
+ });
+}));
+const topLink=document.querySelector('.backtop');
+window.addEventListener('scroll',()=>topLink.classList.toggle('show',window.scrollY>500),{passive:true});
+document.querySelector('#year').textContent=new Date().getFullYear();
+</script>
 </body>
-
-
-
 </html>
