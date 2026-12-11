@@ -22,7 +22,7 @@ a:hover{text-decoration:underline;color:#164b7d}
 .topbar a{color:#e8f0f7}
 .brandline{letter-spacing:.025em}
 .navbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.navinner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.navinner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{font-weight:750;color:var(--navy);font-size:1.08rem;letter-spacing:-.02em;white-space:nowrap}
 .brand small{display:block;color:var(--muted);font-weight:500;font-size:.69rem;letter-spacing:.04em;text-transform:uppercase}
 nav{display:flex;align-items:center;gap:24px;margin-left:auto}
@@ -37,7 +37,9 @@ h1{font-size:clamp(2rem,3.2vw,2.55rem);line-height:1.08;letter-spacing:-.045em;m
 main{padding:0 0 70px}
 section{padding:64px 0;border-bottom:1px solid var(--line)}
 section:nth-of-type(even){background:var(--wash)}
-#about{background:linear-gradient(120deg,#102b4e 0%,#17436f 66%,#245b88 100%);color:#fff}
+#about{position:relative;overflow:hidden;background:linear-gradient(120deg,#102b4e 0%,#17436f 66%,#245b88 100%);color:#fff}
+#about .wrap{position:relative;z-index:1}
+.pixel-wave{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.82}
 #about h1,#about h2{color:#fff}
 #about a{color:#d5e4f2}
 #about a:hover{color:#fff}
@@ -93,9 +95,9 @@ footer a{color:#fff}
 .backtop.show{opacity:1;pointer-events:auto}
 @media(max-width:760px){
  .wrap{width:min(100% - 34px,var(--max))}
- .navinner{height:64px}
+ .navinner{height:60px}
  .menu-toggle{display:block}
- nav{display:none;position:absolute;left:0;right:0;top:64px;background:white;border-bottom:1px solid var(--line);padding:15px 24px 20px;flex-direction:column;align-items:flex-start;gap:12px}
+ nav{display:none;position:absolute;left:0;right:0;top:60px;background:white;border-bottom:1px solid var(--line);padding:15px 24px 20px;flex-direction:column;align-items:flex-start;gap:12px}
  nav.open{display:flex}
  .profile-photo{width:100%;height:auto}
  section{padding:48px 0}
@@ -122,6 +124,7 @@ footer a{color:#fff}
 </header>
 <main>
 <section id="about">
+ <canvas class="pixel-wave" aria-hidden="true"></canvas>
  <div class="wrap">
   <div class="about-grid">
    <div>
@@ -129,7 +132,7 @@ footer a{color:#fff}
      <h1>Ting-Kam Leonard Wong</h1><br>
     </div>
     <div class="section-head"><h2>About me</h2></div>
-    <p>I am an Associate Professor in Statistics at the Department of Computer and Mathematical Sciences, University of Toronto Scarborough and the Department of Statistical Sciences, University of Toronto. I also hold a non-budgetary cross appointment at the <a href="https://www.mathematics.utoronto.ca/">Department of Mathematics</a>.</p>
+    <p>I am an Associate Professor in Statistics at the <a href = "https://www.utsc.utoronto.ca/cms/">Department of Computer and Mathematical Sciences</a>, <a href = "https://www.utsc.utoronto.ca/home/">University of Toronto Scarborough</a> and the <a href = "https://www.statistics.utoronto.ca/">Department of Statistical Sciences</a>, <a href = "https://www.utoronto.ca/">University of Toronto</a>. I also hold a non-budgetary cross appointment at the <a href="https://www.mathematics.utoronto.ca/">Department of Mathematics</a>.</p>
     <p>Since July 2026 I am the Academic Director of the <a href="https://www.statistics.utoronto.ca/MFI">Master of Financial Insurance (MFI) program</a>.</p>
     <p>Before joining U of T as a tenure-stream Assistant Professor in July 2018, I was a non-tenure track Assistant Professor in Financial Mathematics at the <a href="https://dornsife.usc.edu/mathematics">Department of Mathematics, University of Southern California</a>, mentored by <a href="https://dornsife.usc.edu/jin-ma/">Jin Ma</a> and <a href="http://www-bcf.usc.edu/~jianfenz/">Jianfeng Zhang</a>. I received my PhD in Mathematics from the <a href="http://www.washington.edu/">University of Washington</a> in 2016 under the supervison of <a href="http://www.math.washington.edu/~soumik/">Soumik Pal</a>. I also completed an MPhil in Mathematics at <a href="http://www.cuhk.edu.hk/english/index.html">The Chinese University of Hong Kong</a> under the guidance of <a href="https://www.iso.cuhk.edu.hk/english/publications/cuhkupdates/article.aspx?articleid=4022">Ka Sing Lau</a>.</p>
     <p>I am an associate editor of the journal <a href="https://www.springer.com/journal/41884">Information Geometry</a> (2022-present).</p>
@@ -138,7 +141,7 @@ footer a{color:#fff}
     <img class="profile-photo" src="profile.jpg" alt="Ting-Kam Leonard Wong">
     <div class="contact-card">
      <h3>Contact &amp; offices</h3>
-     <span class="label">Email</span><p><a href="mailto:tkl.wong@utoronto.ca">tkl.wong "at" utoronto.ca</a></p>
+     <span class="label">Email</span><p><a href="mailto:tkl.wong@utoronto.ca">tkl.wong@utoronto.ca</a></p>
      <span class="label">St. George campus</span><p>Room 9114, Hydro Building (OPG)</p>
      <span class="label">Scarborough campus</span><p>Room 4040, Sam Ibrahim Building (IA)</p>
     </div>
@@ -291,6 +294,109 @@ document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',(
   li.hidden=!(f==='all'||(f==='older'&&y<=2021)||String(y)===f);
  });
 }));
+(()=>{
+ const section=document.querySelector('#about'),canvas=section.querySelector('.pixel-wave');
+ const context=canvas.getContext('2d'),gridCanvas=document.createElement('canvas'),gridContext=gridCanvas.getContext('2d');
+ const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const diffusionSteps=36,cycleDuration=75000,alpha=.18;
+ let snapshots=[],columns=0,rows=0,startTime=performance.now(),frameId=null;
+
+ function createSnapshots(width,height){
+  columns=Math.max(2,Math.ceil(width/16));rows=Math.max(2,Math.ceil(height/16));
+  gridCanvas.width=columns;gridCanvas.height=rows;
+  const length=columns*rows,modes=[],values=new Float32Array(length);
+  let seed=812367;
+  const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  for(let i=0;i<44;i++){
+   const kx=1+Math.floor(random()*12),ky=1+Math.floor(random()*12);
+   modes.push({kx,ky,phase:random()*Math.PI*2,amplitude:1/Math.pow(kx*kx+ky*ky,.3)});
+  }
+  let min=Infinity,max=-Infinity;
+  for(let y=0;y<rows;y++)for(let x=0;x<columns;x++){
+   let value=0;
+   for(const mode of modes)value+=mode.amplitude*Math.sin(2*Math.PI*(mode.kx*x/columns+mode.ky*y/rows)+mode.phase);
+   const index=y*columns+x;values[index]=value;min=Math.min(min,value);max=Math.max(max,value);
+  }
+  for(let i=0;i<length;i++)values[i]=(values[i]-min)/(max-min);
+
+  // Replay stored diffusion states backward instead of numerically reversing heat flow.
+  snapshots=[values];
+  for(let step=0;step<diffusionSteps;step++){
+   const current=snapshots[step],next=new Float32Array(length);
+   for(let y=0;y<rows;y++)for(let x=0;x<columns;x++){
+    const index=y*columns+x,value=current[index];
+    const left=current[y*columns+(x+columns-1)%columns],right=current[y*columns+(x+1)%columns];
+    const above=current[((y+rows-1)%rows)*columns+x],below=current[((y+1)%rows)*columns+x];
+    next[index]=value+alpha*(left+right+above+below-4*value);
+   }
+   snapshots.push(next);
+  }
+  startTime=performance.now();
+ }
+
+ function sample(field,x,y){
+  const x0=Math.floor(x),y0=Math.floor(y),x1=(x0+1)%columns,y1=(y0+1)%rows;
+  const tx=x-x0,ty=y-y0;
+  const top=field[y0*columns+x0]*(1-tx)+field[y0*columns+x1]*tx;
+  const bottom=field[y1*columns+x0]*(1-tx)+field[y1*columns+x1]*tx;
+  return top*(1-ty)+bottom*ty;
+ }
+
+ const palette=[
+  [0,30,77,125,0],[.18,42,111,164,22],[.36,51,155,190,38],
+  [.55,87,190,168,50],[.72,111,145,204,46],[.88,183,148,200,38],[1,224,177,116,26]
+ ];
+ function color(value,pixels,index){
+  let lower=palette[0],upper=palette[palette.length-1];
+  for(let i=1;i<palette.length;i++)if(value<=palette[i][0]){lower=palette[i-1];upper=palette[i];break;}
+  const amount=(value-lower[0])/(upper[0]-lower[0]);
+  for(let channel=0;channel<4;channel++)pixels[index+channel]=Math.round(lower[channel+1]+(upper[channel+1]-lower[channel+1])*amount);
+ }
+
+ function render(progress){
+  const position=progress*diffusionSteps,step=Math.min(Math.floor(position),diffusionSteps-1);
+  const blend=position-step,first=snapshots[step],second=snapshots[step+1];
+  const shiftX=progress*columns*.22,shiftY=progress*rows*.14;
+  const image=gridContext.createImageData(columns,rows),pixels=image.data;
+  for(let y=0;y<rows;y++)for(let x=0;x<columns;x++){
+   const sampleX=(x+shiftX)%columns,sampleY=(y+shiftY)%rows,index=(y*columns+x)*4;
+   const value=sample(first,sampleX,sampleY)*(1-blend)+sample(second,sampleX,sampleY)*blend;
+   color(value,pixels,index);
+  }
+  gridContext.putImageData(image,0,0);
+  context.clearRect(0,0,canvas.width,canvas.height);
+  context.imageSmoothingEnabled=true;context.imageSmoothingQuality='high';
+  context.drawImage(gridCanvas,0,0,canvas.width,canvas.height);
+ }
+
+ function resize(){
+  const bounds=section.getBoundingClientRect(),scale=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.max(1,Math.round(bounds.width*scale));canvas.height=Math.max(1,Math.round(bounds.height*scale));
+  createSnapshots(bounds.width,bounds.height);render(0);
+ }
+
+ function animate(now){
+  const phase=((now-startTime)%cycleDuration)/cycleDuration;
+  const progress=(1-Math.cos(phase*2*Math.PI))/2;
+  render(progress);frameId=requestAnimationFrame(animate);
+ }
+
+ function updateMotion(){
+  if(motionPreference.matches){
+   if(frameId!==null)cancelAnimationFrame(frameId);
+   frameId=null;render(0);
+  }else if(frameId===null){
+   startTime=performance.now();frameId=requestAnimationFrame(animate);
+  }
+ }
+
+ resize();
+ if(window.ResizeObserver)new ResizeObserver(resize).observe(section);
+ else window.addEventListener('resize',resize);
+ if(motionPreference.addEventListener)motionPreference.addEventListener('change',updateMotion);
+ else motionPreference.addListener(updateMotion);
+ updateMotion();
+})();
 const topLink=document.querySelector('.backtop');
 window.addEventListener('scroll',()=>topLink.classList.toggle('show',window.scrollY>500),{passive:true});
 document.querySelector('#year').textContent=new Date().getFullYear();
